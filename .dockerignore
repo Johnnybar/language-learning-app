@@ -1,5 +1,14 @@
-fly.toml
-Dockerfile
-.dockerignore
+# Build artifacts
 node_modules
 .git
+dist
+*.log
+
+# Ignore root Dockerfile, use backend/Dockerfile instead
+Dockerfile
+
+# Keep these for build
+# fly.toml (keep)
+# backend/Dockerfile (keep)
+# backend/package.json (keep)
+# backend/src (keep)

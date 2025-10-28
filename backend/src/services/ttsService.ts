@@ -4,8 +4,26 @@
 
 import { TextToSpeechClient } from '@google-cloud/text-to-speech';
 
+// Initialize the TTS client with credentials from environment variables
+const getCredentials = () => {
+  const credentialsJson = process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON;
+  
+  if (credentialsJson) {
+    try {
+      return JSON.parse(credentialsJson);
+    } catch (error) {
+      console.error('Failed to parse GOOGLE_APPLICATION_CREDENTIALS_JSON:', error);
+      return undefined;
+    }
+  }
+  
+  return undefined;
+};
+
 // Initialize the TTS client
-const ttsClient = new TextToSpeechClient();
+const ttsClient = process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON 
+  ? new TextToSpeechClient({ credentials: getCredentials() })
+  : new TextToSpeechClient(); // Will use Application Default Credentials if available
 
 export interface TTSOptions {
   text: string;

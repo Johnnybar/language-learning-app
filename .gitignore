@@ -11,5 +11,5 @@ dist/
 # Keep .env.example files (these have placeholder values)
 !.env.example
 
-# Google Cloud service account key (contains secrets)
-language-learning-app-476110-222e2ca88cf2.json
+# Google Cloud service account keys (contains secrets)
+language-learning-app-476110-*.json
