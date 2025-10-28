@@ -1,3 +1,12 @@
+interface ChatCompletionResponse {
+  choices?: Array<{
+    message?: {
+      content?: string;
+    };
+  }>;
+  [key: string]: unknown;
+}
+
 /**
  * Calls the Hugging Face Inference API with conversation history
  */
@@ -47,7 +56,7 @@ export const chatWithModelHistory = async (
     throw new Error(`Hugging Face API error ${res.status}: ${text}`);
   }
 
-  const data = await res.json();
+  const data = await res.json() as ChatCompletionResponse;
 
   if (data && data.choices && Array.isArray(data.choices) && data.choices.length > 0) {
     const message = data.choices[0]?.message?.content;

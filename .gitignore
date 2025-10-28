@@ -1,3 +1,15 @@
-node_modules
-#google cloud service account key
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+
+# Environment files with real secrets (keep local, never commit)
+.env
+.env.local
+.env.production
+
+# Keep .env.example files (these have placeholder values)
+!.env.example
+
+# Google Cloud service account key (contains secrets)
 language-learning-app-476110-222e2ca88cf2.json

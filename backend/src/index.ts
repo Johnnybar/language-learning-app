@@ -2,11 +2,11 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { router as authRouter } from './routes/auth.ts';
-import { router as chatRouter } from './routes/chat.ts';
-import { router as vocabRouter } from './routes/vocab.ts';
-import ttsRouter from './routes/tts.ts';
-import { errorHandler } from './middlewares/errorHandler.ts';
+import { router as authRouter } from './routes/auth';
+import { router as chatRouter } from './routes/chat';
+import { router as vocabRouter } from './routes/vocab';
+import ttsRouter from './routes/tts';
+import { errorHandler } from './middlewares/errorHandler';
 
 dotenv.config();
 

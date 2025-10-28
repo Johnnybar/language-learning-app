@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth } from '../middlewares/authMiddleware.ts';
-import { chatWithModelHistory } from '../services/aiService.ts';
+import { requireAuth } from '../middlewares/authMiddleware';
+import { chatWithModelHistory } from '../services/aiService';
 
 export const router = Router();
 

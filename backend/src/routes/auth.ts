@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { getSupabaseClient } from '../services/dbService.ts';
+import { getSupabaseClient } from '../services/dbService';
 
 export const router = Router();
 

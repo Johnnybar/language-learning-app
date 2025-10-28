@@ -5,8 +5,8 @@ export function useAuth() {
   const [session, setSession] = useState<import('@supabase/supabase-js').Session | null>(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+    supabase.auth.getSession().then(({ data }: { data: { session: import('@supabase/supabase-js').Session | null } }) => setSession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event: string, s: import('@supabase/supabase-js').Session | null) => setSession(s));
     return () => {
       listener.subscription.unsubscribe();
     };

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth } from '../middlewares/authMiddleware.ts';
-import { getSupabaseClient } from '../services/dbService.ts';
+import { requireAuth } from '../middlewares/authMiddleware';
+import { getSupabaseClient } from '../services/dbService';
 
 export const router = Router();
 

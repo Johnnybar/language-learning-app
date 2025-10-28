@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { getSupabaseClient, isMockSupabaseEnabled } from '../services/dbService.ts';
+import { getSupabaseClient, isMockSupabaseEnabled } from '../services/dbService';
 
 /**
  * Verifies Supabase user based on the Bearer token sent by the frontend.
