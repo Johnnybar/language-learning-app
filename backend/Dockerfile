@@ -5,13 +5,13 @@ WORKDIR /app
 # Install build dependencies for native modules
 RUN apk add --no-cache python3 make g++
 
-# Copy package files
-COPY package.json package-lock.json* ./
-RUN npm ci
+# Copy package files from backend directory
+COPY backend/package.json ./
+RUN npm install
 
-# Copy TypeScript config and source
-COPY tsconfig.json ./
-COPY src ./src
+# Copy TypeScript config and source from backend directory
+COPY backend/tsconfig.json ./
+COPY backend/src ./src
 
 # Build the application
 RUN npm run build
