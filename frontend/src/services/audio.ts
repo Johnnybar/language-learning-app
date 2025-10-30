@@ -70,7 +70,7 @@ export const speak = async (text: string, lang = 'es-ES', voiceName?: string): P
   
   try {
     // Call backend TTS API
-    const response = await fetch('http://localhost:3001/tts/synthesize', {
+    const response = await fetch('http://localhost:3000/tts/synthesize', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

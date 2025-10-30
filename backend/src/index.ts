@@ -43,7 +43,7 @@ app.use('/tts', ttsRouter);
 app.use(errorHandler);
 
 // ✅ Listen only once, on one port
-const port = 3001;
-console.log(`[backend] listening on http://localhost:${port}`);
-
-app.listen(port);
+const port = process.env.PORT || 3000;
+app.listen(port, '0.0.0.0', () => {
+  console.log(`[backend] listening on 0.0.0.0:${port}`);
+});
