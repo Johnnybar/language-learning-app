@@ -6,39 +6,54 @@ FROM node:${NODE_VERSION}-slim as base
 
 LABEL fly_launch_runtime="NodeJS"
 
-# NodeJS app lives here
 WORKDIR /app
 
-# Set production environment
 ENV NODE_ENV=production
 
-
-# Throw-away build stage to reduce size of final image
+# -----------------------------------------------------------------------------
+# 🧱 Build stage
+# -----------------------------------------------------------------------------
 FROM base as build
 
-# Install packages needed to build node modules
+# Install system dependencies needed to build Node modules
 RUN apt-get update -qq && \
-    apt-get install -y python-is-python3 pkg-config build-essential 
+    apt-get install -y python-is-python3 pkg-config build-essential
 
-# Install node modules
-COPY --link package.json package-lock.json .
+# Copy root files and install deps
+COPY --link package.json package-lock.json ./
 RUN npm install --production=false
 
-# Copy application code
+# Copy everything into the image
 COPY --link . .
 
-# Build application
+# -----------------------------------------------------------------------------
+# 📦 Build frontend first
+# -----------------------------------------------------------------------------
+WORKDIR /app/frontend
+RUN npm install
 RUN npm run build
 
-# Remove development dependencies
+# -----------------------------------------------------------------------------
+# 🧠 Build backend
+# -----------------------------------------------------------------------------
+WORKDIR /app/backend
+RUN npm install
+RUN npm run build
+
+# Remove dev dependencies to keep image small
 RUN npm prune --production
 
-
-# Final stage for app image
+# -----------------------------------------------------------------------------
+# 🚀 Final runtime image
+# -----------------------------------------------------------------------------
 FROM base
 
-# Copy built application
+WORKDIR /app
+
+# Copy everything built from "build" stage
 COPY --from=build /app /app
 
-# Start the server by default, this can be overwritten at runtime
-CMD [ "npm", "run", "start" ]
+# Expose port (matches fly.toml)
+EXPOSE 3000
+
+CMD ["npm", "run", "start"]

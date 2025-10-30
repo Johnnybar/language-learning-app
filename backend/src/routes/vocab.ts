@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth } from '../middlewares/authMiddleware';
+// import { router as authRouter } from '../middlewares/authMiddleware';
 import { getSupabaseClient } from '../services/dbService';
 
 export const router = Router();
 
 // Create or upsert a vocab item
-router.post('/', requireAuth, async (req, res, next) => {
+router.post('/',/*requireAuth*/ async (req, res, next) => {
   try {
     const schema = z.object({
       term: z.string(),
@@ -32,7 +32,7 @@ router.post('/', requireAuth, async (req, res, next) => {
 });
 
 // List user vocab
-router.get('/', requireAuth, async (req, res, next) => {
+router.get('/',/*requireAuth*/ async (req, res, next) => {
   try {
     const supabase = getSupabaseClient();
     const user = (req as any).user;
