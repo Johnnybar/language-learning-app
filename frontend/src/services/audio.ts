@@ -67,22 +67,24 @@ export const speak = async (text: string, lang = 'es-ES', voiceName?: string): P
   const textWithoutEmojis = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E0}-\u{1F1FF}]/gu, '');
   
   if (!textWithoutEmojis.trim()) return; // Don't speak if only emojis
-  
+  const apiBase =
+  (import.meta as any).env?.PROD
+    ? window.location.origin
+    : (import.meta as any).env?.VITE_API_BASE || 'http://localhost:3000';
+
   try {
     // Call backend TTS API
-    const response = await fetch('http://localhost:3000/tts/synthesize', {
+    const response = await fetch(`${apiBase}/tts/synthesize`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         text: textWithoutEmojis,
         languageCode: lang,
         voiceName,
-        ssmlGender: 'FEMALE', // Default to female voice for Spanish
-        speakingRate: 0.9, // Slightly slower for language learners
-        pitch: 0.0
-      })
+        ssmlGender: 'FEMALE',
+        speakingRate: 0.9,
+        pitch: 0.0,
+      }),
     });
 
     if (!response.ok) {

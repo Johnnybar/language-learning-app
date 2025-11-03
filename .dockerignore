@@ -12,3 +12,5 @@ Dockerfile
 # backend/Dockerfile (keep)
 # backend/package.json (keep)
 # backend/src (keep)
+# --- Ensure frontend production env is copied ---
+!frontend/.env.production

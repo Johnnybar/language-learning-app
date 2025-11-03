@@ -2,12 +2,13 @@ app = 'language-learning-app-public'
 primary_region = 'iad'
 
 [build]
-  dockerfile = "backend/Dockerfile"
+  dockerfile = "Dockerfile"
   dockercontext = "."
   build_args = {}
 
 [env]
   PORT = '3000'
+  NODE_ENV = 'production'
 
 [http_service]
   internal_port = 3000

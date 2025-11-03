@@ -1,11 +1,12 @@
 import axios from 'axios';
 import { supabase } from './supabase';
 
-const isProd = (import.meta as any).env.PROD;
+const isProd = import.meta.env.PROD;
+const prodBase = typeof window !== 'undefined' ? window.location.origin : '';
 
 const baseURL = isProd
-  ? '' // same origin in production (Fly handles it)
-  : (import.meta as any).env?.VITE_API_BASE || 'http://localhost:3000';
+  ? prodBase // always same origin in production
+  : import.meta.env?.VITE_API_BASE || 'http://localhost:3000';
 
 export const api = axios.create({ baseURL });
 

@@ -43,17 +43,15 @@ app.use('/tts', ttsRouter);
 // 🧱 5. Serve frontend build in production
 // -----------------------------------------------------------------------------
 // This assumes your Vite build output lives in "../frontend/dist" relative to backend/
+if (process.env.NODE_ENV === 'production') {
+  const frontendDistPath = path.join(process.cwd(), '../frontend/dist');
+  app.use(express.static(frontendDistPath));
 
-
-  if (process.env.NODE_ENV === 'production') {
-    const frontendDistPath = path.join(process.cwd(), '../frontend/dist');
-    app.use(express.static(frontendDistPath));
-
-    // Fallback route so client-side routing works (e.g., React Router)
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(frontendDistPath, 'index.html'));
-    });
-  }
+  // Fallback route so client-side routing works (e.g., React Router)
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+}
 
 // -----------------------------------------------------------------------------
 // ⚠️ 6. Global error handler
