@@ -13,3 +13,6 @@ dist/
 
 # Google Cloud service account keys (contains secrets)
 language-learning-app-476110-*.json
+
+SECRET_SETUP.md
+TTS_SETUP.md
